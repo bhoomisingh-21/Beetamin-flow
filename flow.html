@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheBeetamin — Complete Project Documentation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, -apple-system, sans-serif; background: #0A0F14; color: #e5e7eb; line-height: 1.7; }
+  .cover { background: linear-gradient(135deg, #0A0F14 0%, #0d1f0d 100%); padding: 80px 40px; text-align: center; border-bottom: 1px solid #1a2e1a; }
+  .cover h1 { font-size: 48px; font-weight: 900; color: white; }
+  .cover h1 span { color: #10B981; }
+  .cover p { color: #9ca3af; font-size: 18px; margin-top: 16px; }
+  .cover .meta { display: flex; justify-content: center; gap: 32px; margin-top: 32px; flex-wrap: wrap; }
+  .cover .meta-item { background: #111820; border: 1px solid #1a2e1a; border-radius: 12px; padding: 12px 20px; font-size: 13px; color: #10B981; font-weight: 600; }
+  .toc { background: #111820; border: 1px solid #1a2e1a; border-radius: 16px; padding: 32px; margin: 40px auto; max-width: 900px; }
+  .toc h2 { color: #10B981; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc ol li { counter-increment: toc; padding: 8px 0; border-bottom: 1px solid #1a2535; display: flex; align-items: center; gap: 12px; }
+  .toc ol li:last-child { border-bottom: none; }
+  .toc ol li::before { content: counter(toc, decimal-leading-zero); color: #10B981; font-weight: 700; font-size: 13px; min-width: 28px; }
+  .toc ol li a { color: #d1d5db; text-decoration: none; font-size: 15px; }
+  .toc ol li a:hover { color: #10B981; }
+  .toc ol li .tag { margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+  .tag-done { background: #064e3b; color: #10B981; }
+  .tag-later { background: #451a03; color: #f97316; }
+  .tag-next { background: #1e3a5f; color: #60a5fa; }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+  .section { margin-top: 60px; }
+  .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid #1a2535; }
+  .section-num { background: #10B981; color: black; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; flex-shrink: 0; }
+  .section-num.orange { background: #f97316; }
+  .section-num.blue { background: #3b82f6; }
+  .section-num.purple { background: #8b5cf6; }
+  h2.section-title { font-size: 28px; font-weight: 900; color: white; }
+  h3 { font-size: 18px; font-weight: 700; color: #10B981; margin: 28px 0 12px; }
+  p { color: #9ca3af; margin-bottom: 12px; font-size: 15px; }
+  .card { background: #111820; border: 1px solid #1a2535; border-radius: 16px; padding: 24px; margin: 20px 0; }
+  .card-title { font-weight: 700; color: white; font-size: 16px; margin-bottom: 8px; }
+  .update-warning { background: #2d1b00; border: 1px solid #f97316; border-radius: 12px; padding: 16px 20px; margin: 20px 0; display: flex; gap: 12px; align-items: flex-start; }
+  .update-warning .icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .update-warning p { color: #fdba74; margin: 0; font-size: 14px; }
+  .update-warning strong { color: #f97316; }
+  .stack-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  .stack-table th { background: #0d1520; color: #10B981; font-weight: 700; padding: 12px 16px; text-align: left; border-bottom: 1px solid #1a2535; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .stack-table td { padding: 12px 16px; border-bottom: 1px solid #1a2535; color: #d1d5db; vertical-align: top; }
+  .stack-table tr:last-child td { border-bottom: none; }
+  .stack-table .free { color: #10B981; font-weight: 700; }
+  .stack-table .paid { color: #f97316; font-weight: 700; }
+  .code-block { background: #0d1520; border: 1px solid #1a2535; border-radius: 12px; padding: 20px; font-family: 'Courier New', monospace; font-size: 13px; color: #86efac; margin: 16px 0; overflow-x: auto; line-height: 1.6; }
+  .code-block .comment { color: #4b5563; }
+  .step-list { list-style: none; margin: 16px 0; }
+  .step-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #1a2535; color: #d1d5db; font-size: 14px; align-items: flex-start; }
+  .step-list li:last-child { border-bottom: none; }
+  .step-list li .num { background: #10B981; color: black; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+  .flow-diagram { background: #0d1520; border: 1px solid #1a2535; border-radius: 16px; padding: 32px; margin: 24px 0; overflow-x: auto; }
+  .flow-row { display: flex; align-items: center; gap: 0; flex-wrap: nowrap; margin: 8px 0; }
+  .flow-box { background: #111820; border: 1px solid #1a2535; border-radius: 10px; padding: 10px 16px; font-size: 13px; color: white; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+  .flow-box.green { border-color: #10B981; color: #10B981; }
+  .flow-box.orange { border-color: #f97316; color: #f97316; }
+  .flow-box.blue { border-color: #3b82f6; color: #3b82f6; }
+  .flow-box.purple { border-color: #8b5cf6; color: #8b5cf6; }
+  .flow-arrow { color: #4b5563; font-size: 18px; padding: 0 8px; flex-shrink: 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } .cover h1 { font-size: 32px; } }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .pill-green { background: #064e3b; color: #10B981; }
+  .pill-orange { background: #451a03; color: #f97316; }
+  .pill-blue { background: #1e3a5f; color: #60a5fa; }
+  .divider { border: none; border-top: 1px solid #1a2535; margin: 48px 0; }
+  .env-block { background: #0d1520; border-radius: 12px; padding: 20px; margin: 16px 0; }
+  .env-line { display: flex; gap: 8px; margin: 6px 0; font-family: monospace; font-size: 13px; }
+  .env-key { color: #60a5fa; }
+  .env-val { color: #86efac; }
+  .booking-flow { display: flex; flex-direction: column; gap: 4px; margin: 20px 0; }
+  .booking-row { display: flex; align-items: stretch; gap: 0; }
+  .booking-col { flex: 1; }
+  .booking-box { background: #111820; border: 1px solid #1a2535; border-radius: 10px; padding: 12px 16px; font-size: 13px; margin: 4px; }
+  .booking-box .label { color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .booking-box .title { color: white; font-weight: 700; }
+  .booking-box.highlight { border-color: #10B981; }
+  .booking-box.later { border-color: #f97316; opacity: 0.8; }
+  .pages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 20px 0; }
+  .page-card { background: #111820; border: 1px solid #1a2535; border-radius: 12px; padding: 16px; }
+  .page-card .route { font-family: monospace; font-size: 12px; color: #10B981; margin-bottom: 6px; }
+  .page-card .desc { font-size: 13px; color: #9ca3af; }
+  .next-steps { background: #0d1f0d; border: 1px solid #10B981; border-radius: 16px; padding: 28px; margin: 32px 0; }
+  .next-steps h3 { color: #10B981; margin-top: 0; }
+  .next-steps ol { padding-left: 20px; color: #d1d5db; font-size: 15px; }
+  .next-steps ol li { margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <h1>The<span>Beetamin</span></h1>
+  <p>Complete Project Documentation — From Idea to Live Product</p>
+  <div class="meta">
+    <div class="meta-item">🌐 thebeetamin.com</div>
+    <div class="meta-item">⚡ Next.js 14 + Supabase</div>
+    <div class="meta-item">📅 April 2026</div>
+    <div class="meta-item">🚧 Active Development</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#s1">Project Overview & Tech Stack</a><span class="tag tag-done">Done</span></li>
+    <li><a href="#s2">Landing Page — All Sections</a><span class="tag tag-done">Done</span></li>
+    <li><a href="#s3">Free Health Assessment Flow</a><span class="tag tag-done">Done</span></li>
+    <li><a href="#s4">AI Integration — Groq</a><span class="tag tag-done">Done</span></li>
+    <li><a href="#s5">Results Page & ₹29 Upsell</a><span class="tag tag-done">Done</span></li>
+    <li><a href="#s6">Environment Variables & Deployment</a><span class="tag tag-done">Done</span></li>
+    <li><a href="#s7">Supabase Database Schema</a><span class="tag tag-done">Done</span></li>
+    <li><a href="#s8">Booking System — Next to Build</a><span class="tag tag-next">Next</span></li>
+    <li><a href="#s9">Auth — Supabase Auth</a><span class="tag tag-next">Next</span></li>
+    <li><a href="#s10">Payment Gateway — PayU</a><span class="tag tag-later">Later</span></li>
+    <li><a href="#s11">WhatsApp Integration</a><span class="tag tag-later">Later</span></li>
+    <li><a href="#s12">Scale & Upgrade Guide</a><span class="tag tag-later">Later</span></li>
+  </ol>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2 class="section-title">Project Overview & Tech Stack</h2>
+  </div>
+
+  <p>TheBeetamin is India's #1 personalized nutrition SaaS. Users take a free AI-powered health assessment, get their deficiency report, and can purchase a personalized nutrition plan (₹29) or book 1-on-1 nutritionist sessions (₹3,999 for 6 sessions over 3 months).</p>
+
+  <h3>Current Tech Stack</h3>
+  <table class="stack-table">
+    <tr>
+      <th>Layer</th>
+      <th>Tool</th>
+      <th>Cost</th>
+      <th>Handles</th>
+    </tr>
+    <tr>
+      <td>Frontend</td>
+      <td>Next.js 14 (App Router)</td>
+      <td class="free">Free</td>
+      <td>All UI, routing, server actions</td>
+    </tr>
+    <tr>
+      <td>Styling</td>
+      <td>Tailwind CSS + shadcn/ui</td>
+      <td class="free">Free</td>
+      <td>Design system, components</td>
+    </tr>
+    <tr>
+      <td>Animation</td>
+      <td>Framer Motion</td>
+      <td class="free">Free</td>
+      <td>All scroll + page animations</td>
+    </tr>
+    <tr>
+      <td>Database</td>
+      <td>Supabase (PostgreSQL)</td>
+      <td class="free">Free (500MB)</td>
+      <td>Users, bookings, sessions, leads</td>
+    </tr>
+    <tr>
+      <td>Auth</td>
+      <td>Supabase Auth</td>
+      <td class="free">Free, unlimited users</td>
+      <td>Login, signup, Google OAuth</td>
+    </tr>
+    <tr>
+      <td>AI</td>
+      <td>Groq (Llama 3.3 70B)</td>
+      <td class="free">Free (14,400 req/day)</td>
+      <td>Health assessment analysis</td>
+    </tr>
+    <tr>
+      <td>Emails</td>
+      <td>Resend</td>
+      <td class="free">Free (3,000/month)</td>
+      <td>Confirmations, reminders, alerts</td>
+    </tr>
+    <tr>
+      <td>Hosting</td>
+      <td>Vercel</td>
+      <td class="free">Free tier</td>
+      <td>Deployment, CDN, edge functions</td>
+    </tr>
+    <tr>
+      <td>Icons</td>
+      <td>Lucide React</td>
+      <td class="free">Free</td>
+      <td>All icons across the site</td>
+    </tr>
+    <tr>
+      <td>Payment</td>
+      <td>PayU</td>
+      <td class="paid">0.3% per transaction</td>
+      <td>₹29 plan + ₹3,999 booking</td>
+    </tr>
+  </table>
+
+  <div class="update-warning">
+    <div class="icon">⚠️</div>
+    <p><strong>Upgrade Later:</strong> Supabase free tier is limited to 500MB storage and 2GB bandwidth. When you cross 5,000 active users, upgrade to Supabase Pro ($25/month). Resend free tier is 3,000 emails/month — upgrade at ~500 users/month. Vercel free tier handles ~100GB bandwidth — upgrade at heavy traffic.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 2 -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2 class="section-title">Landing Page — All Sections</h2>
+  </div>
+
+  <p>The landing page is fully built, deployed, and live at <strong style="color:#10B981">thebeetamin.com</strong>. It uses a dark/light alternating section pattern with a consistent emerald green (#10B981) accent throughout.</p>
+
+  <h3>Sections Built (in order)</h3>
+  <div class="pages-grid">
+    <div class="page-card">
+      <div class="route">Announcement Bar</div>
+      <div class="desc">Silent deficiency alert — dark green top bar</div>
+    </div>
+    <div class="page-card">
+      <div class="route">Navbar</div>
+      <div class="desc">Sticky, blur, mobile hamburger menu</div>
+    </div>
+    <div class="page-card">
+      <div class="route">Hero Section</div>
+      <div class="desc">Hexagon BG, floating alert cards, two CTAs</div>
+    </div>
+    <div class="page-card">
+      <div class="route">Experts Section</div>
+      <div class="desc">3 nutritionist cards, grayscale hover effect</div>
+    </div>
+    <div class="page-card">
+      <div class="route">Problem Section</div>
+      <div class="desc">"When cells starve" — 4 health impact cards</div>
+    </div>
+    <div class="page-card">
+      <div class="route">Built For You</div>
+      <div class="desc">6 symptom cards on dark hexagon background</div>
+    </div>
+    <div class="page-card">
+      <div class="route">Comparison Table</div>
+      <div class="desc">Beetamin vs typical apps — 7 row comparison</div>
+    </div>
+    <div class="page-card">
+      <div class="route">Stats Section</div>
+      <div class="desc">Bento grid, count-up animation, 50k+ stat</div>
+    </div>
+    <div class="page-card">
+      <div class="route">How It Works</div>
+      <div class="desc">4-step horizontal timeline with connectors</div>
+    </div>
+    <div class="page-card">
+      <div class="route">Video Section</div>
+      <div class="desc">"Invest in your future self" with play button</div>
+    </div>
+    <div class="page-card">
+      <div class="route">Footer</div>
+      <div class="desc">Links, social, copyright</div>
+    </div>
+  </div>
+
+  <h3>Design System</h3>
+  <div class="card">
+    <div class="card-title">Colors</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#9ca3af;"><div style="width:20px;height:20px;border-radius:4px;background:#10B981;"></div>#10B981 — Primary Emerald</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#9ca3af;"><div style="width:20px;height:20px;border-radius:4px;background:#0A0F14;border:1px solid #1a2535;"></div>#0A0F14 — Dark Background</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#9ca3af;"><div style="width:20px;height:20px;border-radius:4px;background:#00E676;"></div>#00E676 — Bright Accent Green</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#9ca3af;"><div style="width:20px;height:20px;border-radius:4px;background:#ffffff;"></div>#FFFFFF — Light sections</div>
+    </div>
+  </div>
+
+  <h3>File Structure</h3>
+  <div class="code-block">
+/app
+  page.tsx              <span class="comment"># Landing page — imports all sections</span>
+  layout.tsx            <span class="comment"># Announcement bar + Inter font</span>
+  globals.css           <span class="comment"># CSS variables, smooth scroll</span>
+
+/components/sections/
+  Navbar.tsx
+  Hero.tsx
+  Experts.tsx
+  ProblemSection.tsx
+  BuiltForYou.tsx
+  Comparison.tsx
+  StatsSection.tsx
+  HowItWorks.tsx
+  VideoSection.tsx
+  BookingCTA.tsx        <span class="comment"># Links to /assessment and /booking</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 3 -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2 class="section-title">Free Health Assessment Flow</h2>
+  </div>
+
+  <p>The assessment is fully public — no login required. Anyone can take it. This is intentional — lower friction = more leads. Login is only required when they want to purchase a plan.</p>
+
+  <h3>Assessment Flow</h3>
+  <div class="flow-diagram">
+    <div class="flow-row">
+      <div class="flow-box green">User clicks CTA</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">/assessment page</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">6 clinical questions</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">Submit form</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box blue">Groq AI analyzes</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box green">/assessment/results</div>
+    </div>
+  </div>
+
+  <h3>The 6 Questions (Clinically Derived)</h3>
+  <ul class="step-list">
+    <li><div class="num">1</div><div><strong style="color:white">Metabolic Rhythm</strong> — "It's 2:30 PM. Which best describes your energy?" Tests B-vitamins, Iron, Adrenal function</div></li>
+    <li><div class="num">2</div><div><strong style="color:white">Sleep Architecture</strong> — "How refreshed do you feel 10 mins after waking?" Tests Magnesium, Cortisol balance, Melatonin</div></li>
+    <li><div class="num">3</div><div><strong style="color:white">Dermal Markers</strong> — Multi-select symptoms (hair loss, nails, skin, eyes, gums, joints). Tests Zinc, Biotin, Omega-3, Collagen, Vitamin C</div></li>
+    <li><div class="num">4</div><div><strong style="color:white">Cognitive Clarity</strong> — "During deep focus, what happens to your clarity?" Tests Vitamin D3, B12, Omega-3</div></li>
+    <li><div class="num">5</div><div><strong style="color:white">Recovery & Immunity</strong> — Muscle soreness + colds in 6 months. Tests Vitamin C, D, Amino acids, Electrolytes</div></li>
+    <li><div class="num">6</div><div><strong style="color:white">Personal Profile</strong> — Name, age, diet type, health goal. Used to personalize AI output</div></li>
+  </ul>
+
+  <h3>Pages & Routes</h3>
+  <div class="two-col">
+    <div class="page-card">
+      <div class="route">/assessment</div>
+      <div class="desc">Multi-step form, progress bar, Framer Motion slide transitions, validation per step</div>
+    </div>
+    <div class="page-card">
+      <div class="route">/assessment/results</div>
+      <div class="desc">AI-generated deficiency report, score circle, lifestyle insights, ₹29 upsell</div>
+    </div>
+    <div class="page-card">
+      <div class="route">/api/assessment</div>
+      <div class="desc">POST route — receives answers, calls Groq, returns JSON deficiency report</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 4 -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2 class="section-title">AI Integration — Groq</h2>
+  </div>
+
+  <p>Groq runs Llama 3.3 70B — a powerful open-source model that's fast and free. It receives the user's 6 answers and generates a personalized deficiency report in JSON format.</p>
+
+  <h3>How It Works</h3>
+  <div class="flow-diagram">
+    <div class="flow-row">
+      <div class="flow-box">Form submitted</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box blue">POST /api/assessment</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">Groq API called</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box green">JSON response</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">localStorage saved</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box green">/results page</div>
+    </div>
+  </div>
+
+  <h3>AI Response Structure</h3>
+  <div class="code-block">{
+  "deficiencyScore": 65,           <span class="comment"># 0-100, determines risk level</span>
+  "primaryDeficiencies": [
+    {
+      "nutrient": "Vitamin D3",
+      "severity": "high",
+      "reason": "Personalized explanation...",
+      "symptoms": ["fatigue", "brain fog", "joint pain"]
+    }
+  ],
+  "lifestyleInsights": [...],       <span class="comment"># 4 personalized observations</span>
+  "quickWins": [...],               <span class="comment"># 3 free actionable tips</span>
+  "dietSummary": "...",             <span class="comment"># Diet pattern analysis</span>
+  "urgencyMessage": "..."           <span class="comment"># Drives ₹29 plan purchase</span>
+}</div>
+
+  <h3>Answer-to-Deficiency Mapping (in system prompt)</h3>
+  <table class="stack-table">
+    <tr><th>Answer</th><th>Maps to deficiency</th></tr>
+    <tr><td>major_crash (2:30 PM energy)</td><td>Iron, B1/B3, Cortisol dysregulation</td></tr>
+    <tr><td>exhausted (sleep quality)</td><td>Magnesium + Iron, possible thyroid</td></tr>
+    <tr><td>wired_tired</td><td>Cortisol imbalance, B5, Magnesium</td></tr>
+    <tr><td>hair_loss selected</td><td>Ferritin, Biotin, Zinc</td></tr>
+    <tr><td>frequent_fog (cognitive)</td><td>B12, D3, Omega-3</td></tr>
+    <tr><td>five_plus colds</td><td>Vitamin C, D, Zinc, B6</td></tr>
+    <tr><td>vegetarian/vegan diet</td><td>Always flags B12, Iron, Omega-3</td></tr>
+  </table>
+
+  <div class="update-warning">
+    <div class="icon">⚠️</div>
+    <p><strong>Upgrade Later:</strong> Groq free tier allows 14,400 requests/day. At 100+ assessments/day you're fine. If traffic spikes, either upgrade Groq ($0.05/1M tokens) or switch to Anthropic Claude API (~$3/1M tokens). The system prompt and response format stays identical — just swap the SDK.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 5 -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <h2 class="section-title">Results Page & ₹29 Upsell</h2>
+  </div>
+
+  <p>The results page is fully personalized based on the AI output. It uses 5 different headline variations, personalized deficiency card text, and a high-converting ₹29 purchase section.</p>
+
+  <h3>Results Page Structure</h3>
+
+  <div class="card">
+    <div class="card-title">Section 1 — The Diagnosis (dark bg)</div>
+    <ul class="step-list" style="margin-top:12px;">
+      <li><div class="num">1</div>Personalized headline (5 variants based on score: 0-25, 26-45, 46-65, 66-100)</li>
+      <li><div class="num">2</div>Deficiency score circle (count-up animation, color changes by risk)</li>
+      <li><div class="num">3</div>Deficiency cards (nutrient name, severity badge, reason, symptom tags)</li>
+      <li><div class="num">4</div>Lifestyle insights (what deficiencies are doing to them)</li>
+      <li><div class="num">5</div>3 free quick wins (specific, actionable, named foods/quantities)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Section 2 — The Offer (white bg)</div>
+    <ul class="step-list" style="margin-top:12px;">
+      <li><div class="num">1</div>Personalized offer headline (healthy vs struggling variants)</li>
+      <li><div class="num">2</div>Social proof (50,000+ Indians, 94% success rate)</li>
+      <li><div class="num">3</div>Plan includes list (first item names their actual deficient nutrient)</li>
+      <li><div class="num">4</div>Scarcity block (24-hour countdown, new user only)</li>
+      <li><div class="num">5</div>₹29 CTA button (payment gateway placeholder — hooks into PayU later)</li>
+      <li><div class="num">6</div>Trust badges + payment icons (Google Pay, PhonePe, Paytm, Visa, Mastercard)</li>
+    </ul>
+  </div>
+
+  <div class="update-warning">
+    <div class="icon">⚠️</div>
+    <p><strong>Payment Gateway Placeholder:</strong> The ₹29 "GET MY PERSONALIZED PLAN" button currently doesn't process payment. When PayU negotiations are complete, wire the button to PayU SDK. After payment success, trigger: (1) generate personalized PDF plan via AI, (2) send to user's registered email. No other page changes needed.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 6 -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <h2 class="section-title">Environment Variables & Deployment</h2>
+  </div>
+
+  <p>The site is live at <strong style="color:#10B981">thebeetamin.com</strong> deployed on Vercel. All environment variables must be set in both your local <code style="color:#10B981">.env.local</code> file AND in Vercel's dashboard under Project → Settings → Environment Variables.</p>
+
+  <h3>Current .env.local</h3>
+  <div class="env-block">
+    <div class="env-line"><span class="env-key">GROQ_API_KEY</span>=<span class="env-val">gsk_... (rotate this — was exposed)</span></div>
+    <div class="env-line"><span class="env-key">NEXT_PUBLIC_SUPABASE_URL</span>=<span class="env-val">https://suhxhmckfjahyqbfzqdt.supabase.co</span></div>
+    <div class="env-line"><span class="env-key">NEXT_PUBLIC_SUPABASE_ANON_KEY</span>=<span class="env-val">eyJhbGc... (rotate this — was exposed)</span></div>
+    <div class="env-line"><span class="env-key">SUPABASE_SERVICE_ROLE_KEY</span>=<span class="env-val">eyJhbGc... (rotate this — was exposed)</span></div>
+    <div class="env-line"><span class="env-key">RESEND_API_KEY</span>=<span class="env-val">re_... (rotate this — was exposed)</span></div>
+    <div class="env-line"><span class="env-key">RESEND_FROM_EMAIL</span>=<span class="env-val">hi@thebeetamin.com</span></div>
+  </div>
+
+  <div class="update-warning">
+    <div class="icon">🔴</div>
+    <p><strong>CRITICAL:</strong> All API keys above were exposed in chat. Rotate ALL of them immediately — Groq console, Supabase dashboard, Resend dashboard. Then update Vercel environment variables with the new keys.</p>
+  </div>
+
+  <h3>Keys to Add When Building Booking System</h3>
+  <div class="env-block">
+    <div class="env-line"><span class="env-key">NEXT_PUBLIC_SITE_URL</span>=<span class="env-val">https://thebeetamin.com</span></div>
+    <div class="env-line"><span class="env-key">SUPABASE_JWT_SECRET</span>=<span class="env-val">from Supabase → Settings → JWT</span></div>
+  </div>
+
+  <h3>Keys to Add When Payment is Ready</h3>
+  <div class="env-block">
+    <div class="env-line"><span class="env-key">PAYU_MERCHANT_KEY</span>=<span class="env-val">from PayU dashboard</span></div>
+    <div class="env-line"><span class="env-key">PAYU_MERCHANT_SALT</span>=<span class="env-val">from PayU dashboard</span></div>
+    <div class="env-line"><span class="env-key">NEXT_PUBLIC_PAYU_ENV</span>=<span class="env-val">test (then production when live)</span></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 7 -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2 class="section-title">Supabase Database Schema</h2>
+  </div>
+
+  <p>Supabase project ID: <code style="color:#10B981">suhxhmckfjahyqbfzqdt</code>. Currently these tables exist:</p>
+
+  <h3>Existing Tables</h3>
+  <table class="stack-table">
+    <tr><th>Table</th><th>Purpose</th><th>Key Columns</th></tr>
+    <tr>
+      <td>clients</td>
+      <td>Users who purchase the ₹3,999 plan</td>
+      <td>id, name, email, phone, sessions_total, sessions_used, sessions_remaining, plan_start_date, plan_end_date, status, assessment_goal, deficiencies</td>
+    </tr>
+    <tr>
+      <td>bookings</td>
+      <td>Individual session bookings</td>
+      <td>id, client_id, client_name, client_email, session_number, cal_booking_id, scheduled_at, status, notes</td>
+    </tr>
+    <tr>
+      <td>leads</td>
+      <td>People who filled purchase form</td>
+      <td>id, name, email, phone, source, created_at</td>
+    </tr>
+  </table>
+
+  <h3>Tables to Add for Booking System</h3>
+  <div class="code-block"><span class="comment">-- Run in Supabase SQL Editor</span>
+
+<span class="comment">-- Users table (links auth to profile)</span>
+create table users (
+  id uuid primary key references auth.users(id),
+  name text,
+  email text unique,
+  phone text,
+  role text default 'client', <span class="comment">-- 'client' or 'nutritionist'</span>
+  avatar_url text,
+  created_at timestamp with time zone default now()
+);
+
+<span class="comment">-- Nutritionist availability</span>
+create table availability (
+  id uuid primary key default gen_random_uuid(),
+  nutritionist_id uuid references users(id),
+  day_of_week integer, <span class="comment">-- 0=Sunday, 1=Monday ... 6=Saturday</span>
+  start_time time not null,
+  end_time time not null,
+  is_active boolean default true,
+  created_at timestamp with time zone default now()
+);
+
+<span class="comment">-- Individual bookable slots</span>
+create table slots (
+  id uuid primary key default gen_random_uuid(),
+  nutritionist_id uuid references users(id),
+  date date not null,
+  start_time time not null,
+  end_time time not null,
+  is_booked boolean default false,
+  booking_id uuid,
+  created_at timestamp with time zone default now()
+);
+
+<span class="comment">-- Sessions (actual booked consultations)</span>
+create table sessions (
+  id uuid primary key default gen_random_uuid(),
+  client_id uuid references users(id),
+  nutritionist_id uuid references users(id),
+  slot_id uuid references slots(id),
+  session_number integer,
+  status text default 'upcoming', <span class="comment">-- upcoming/completed/cancelled</span>
+  meet_link text,
+  notes text,
+  scheduled_at timestamp with time zone,
+  created_at timestamp with time zone default now()
+);</div>
+
+  <div class="update-warning">
+    <div class="icon">⚠️</div>
+    <p><strong>Upgrade Later:</strong> Supabase free tier includes 500MB database storage. For a nutrition SaaS with 10,000 users this is plenty. At 50,000+ users or if you add file uploads (session recordings, PDFs), upgrade to Supabase Pro ($25/month) for 8GB storage and daily backups.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 8 -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num orange">8</div>
+    <h2 class="section-title">Booking System — Next to Build</h2>
+  </div>
+
+  <p>This is the most complex feature. Here's the complete picture of what needs to be built and how it all connects.</p>
+
+  <h3>Complete User Flow</h3>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-title" style="color:#10B981;margin-bottom:16px;">CLIENT SIDE</div>
+    <div class="booking-flow">
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#064e3b;color:#10B981;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">1</span>
+        Land on site → see ₹3,999 plan → click "Book Sessions"
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#064e3b;color:#10B981;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">2</span>
+        Sign up / Log in with email or Google
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#064e3b;color:#10B981;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">3</span>
+        Profile created automatically in Supabase
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#fdba74;">
+        <span style="background:#451a03;color:#f97316;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">4</span>
+        Pay ₹3,999 via PayU → 6 sessions unlocked in Supabase [LATER]
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#064e3b;color:#10B981;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">5</span>
+        Welcome email sent with booking link
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#064e3b;color:#10B981;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">6</span>
+        Dashboard: see 6 session circles, sessions used, days remaining
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#064e3b;color:#10B981;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">7</span>
+        Book next session → see calendar → pick available slot
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#064e3b;color:#10B981;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">8</span>
+        Confirmation email → reminder 24hr before → reminder 1hr before
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#064e3b;color:#10B981;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">9</span>
+        After session: sessions_remaining−1, repeat until all 6 done
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:#f97316;margin-bottom:16px;">NUTRITIONIST SIDE</div>
+    <div class="booking-flow">
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#451a03;color:#f97316;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">1</span>
+        Login with email (role = nutritionist, set by you manually in Supabase)
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#451a03;color:#f97316;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">2</span>
+        Set weekly availability: Mon-Fri 10AM-6PM (or custom per day)
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#451a03;color:#f97316;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">3</span>
+        System auto-generates 30-min slots from availability
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#451a03;color:#f97316;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">4</span>
+        Client books → slot marked booked → both get email
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#451a03;color:#f97316;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">5</span>
+        Dashboard: see today's sessions, client profiles, past notes
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px;color:#d1d5db;">
+        <span style="background:#451a03;color:#f97316;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;">6</span>
+        Mark session complete → add notes → client's session count updated
+      </div>
+    </div>
+  </div>
+
+  <h3>Pages to Build</h3>
+  <div class="pages-grid">
+    <div class="page-card">
+      <div class="route">/login</div>
+      <div class="desc">Email + Google login via Supabase Auth</div>
+    </div>
+    <div class="page-card">
+      <div class="route">/signup</div>
+      <div class="desc">New user registration + profile creation</div>
+    </div>
+    <div class="page-card">
+      <div class="route">/dashboard</div>
+      <div class="desc">Client: sessions overview, book next</div>
+    </div>
+    <div class="page-card">
+      <div class="route">/booking</div>
+      <div class="desc">Plan info + email lookup entry point</div>
+    </div>
+    <div class="page-card">
+      <div class="route">/booking/calendar</div>
+      <div class="desc">Custom calendar UI showing available slots</div>
+    </div>
+    <div class="page-card">
+      <div class="route">/booking/purchase</div>
+      <div class="desc">Plan purchase form (PayU hooks here later)</div>
+    </div>
+    <div class="page-card">
+      <div class="route">/nutritionist</div>
+      <div class="desc">Nutritionist dashboard — today's sessions</div>
+    </div>
+    <div class="page-card">
+      <div class="route">/nutritionist/availability</div>
+      <div class="desc">Set weekly available days and hours</div>
+    </div>
+    <div class="page-card">
+      <div class="route">/nutritionist/clients</div>
+      <div class="desc">All clients, session history, notes</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 9 -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num blue">9</div>
+    <h2 class="section-title">Auth — Supabase Auth</h2>
+  </div>
+
+  <p>Supabase Auth is already included in your Supabase project — no new account needed. It handles email/password and Google OAuth out of the box, supports unlimited users forever on the free tier.</p>
+
+  <h3>How Roles Work</h3>
+  <div class="card">
+    <p style="margin:0;color:#d1d5db;font-size:14px;">When a user signs up, they are created in <code style="color:#10B981">auth.users</code> (Supabase internal). You also create a matching row in your <code style="color:#10B981">users</code> table with <code style="color:#10B981">role = 'client'</code> by default. For nutritionists, you manually update their role to <code style="color:#10B981">'nutritionist'</code> in the Supabase dashboard. The app checks this role to decide which dashboard to show.</p>
+  </div>
+
+  <h3>Setup Steps (before building)</h3>
+  <ul class="step-list">
+    <li><div class="num">1</div>Supabase → Authentication → Providers → Enable Google → paste OAuth client ID and secret from Google Cloud Console</li>
+    <li><div class="num">2</div>Supabase → Authentication → URL Configuration → set Site URL to https://thebeetamin.com</li>
+    <li><div class="num">3</div>Add redirect URL: https://thebeetamin.com/auth/callback</li>
+    <li><div class="num">4</div>Install: <code style="color:#10B981">npm install @supabase/ssr</code></li>
+    <li><div class="num">5</div>Create middleware.ts to protect /dashboard and /nutritionist routes</li>
+  </ul>
+
+  <div class="update-warning">
+    <div class="icon">⚠️</div>
+    <p><strong>Note on assessment:</strong> Assessment at /assessment stays completely public — no auth middleware on that route. Only /dashboard, /booking/calendar, /nutritionist/* routes need protection.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 10 -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num orange">10</div>
+    <h2 class="section-title">Payment Gateway — PayU</h2>
+  </div>
+
+  <p>Payment is intentionally deferred until PayU negotiations are complete. Both payment touchpoints are placeholder buttons that are easy to wire up later.</p>
+
+  <h3>Two Payment Points</h3>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">₹29 — Assessment Plan</div>
+      <p style="font-size:13px;margin-top:8px;">Triggered from /assessment/results page. After payment: generate personalized PDF plan via AI, email it to user's registered address.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">₹3,999 — Booking Plan</div>
+      <p style="font-size:13px;margin-top:8px;">Triggered from /booking/purchase page. After payment: activate client in Supabase (sessions_remaining = 6), send welcome email with dashboard link.</p>
+    </div>
+  </div>
+
+  <h3>How to Integrate PayU (when ready)</h3>
+  <ul class="step-list">
+    <li><div class="num">1</div>Get Merchant Key and Salt from PayU dashboard</li>
+    <li><div class="num">2</div>Add to Vercel env vars: PAYU_MERCHANT_KEY, PAYU_MERCHANT_SALT</li>
+    <li><div class="num">3</div>Create /api/payment/create-hash route (SHA512 hash of payment details)</li>
+    <li><div class="num">4</div>Create /api/payment/webhook route (receives PayU success/failure callbacks)</li>
+    <li><div class="num">5</div>Replace both placeholder CTA buttons with PayU form submission</li>
+    <li><div class="num">6</div>On success webhook: trigger email + plan activation</li>
+  </ul>
+
+  <div class="update-warning">
+    <div class="icon">💡</div>
+    <p><strong>Nothing else changes when PayU is added.</strong> The entire booking system, session tracking, email flows, and dashboard all stay exactly the same. Payment just replaces the two placeholder buttons.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 11 -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <div class="section-num orange">11</div>
+    <h2 class="section-title">WhatsApp Integration</h2>
+  </div>
+
+  <p>WhatsApp integration is promised on the results page ("Instant PDF delivery to WhatsApp") and in the booking plan ("WhatsApp support between sessions"). This is deferred but straightforward to add.</p>
+
+  <h3>Recommended Tool: WATI (Indian WhatsApp BSP)</h3>
+  <table class="stack-table">
+    <tr><th>Feature</th><th>WATI</th></tr>
+    <tr><td>WhatsApp Business API access</td><td class="free">Yes</td></tr>
+    <tr><td>Template messages (notifications)</td><td class="free">Yes</td></tr>
+    <tr><td>Two-way chat with clients</td><td class="free">Yes</td></tr>
+    <tr><td>Bulk messaging</td><td class="free">Yes</td></tr>
+    <tr><td>Cost</td><td class="paid">~₹2,500/month for 1,000 conversations</td></tr>
+  </table>
+
+  <h3>Use Cases</h3>
+  <ul class="step-list">
+    <li><div class="num">1</div>Send ₹29 PDF plan to WhatsApp number provided during purchase</li>
+    <li><div class="num">2</div>Session reminder 24 hours before consultation</li>
+    <li><div class="num">3</div>Session reminder 1 hour before consultation</li>
+    <li><div class="num">4</div>Nutritionist sends follow-up notes after session</li>
+    <li><div class="num">5</div>Re-engagement messages for users who completed assessment but didn't buy</li>
+  </ul>
+
+  <div class="update-warning">
+    <div class="icon">⚠️</div>
+    <p><strong>Add Later:</strong> Build the complete system without WhatsApp first. WATI has a simple REST API — when ready, add WATI_API_KEY to env vars and call their API from your existing email trigger points. Reminders currently go via Resend email — WhatsApp is additive, not a replacement.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SECTION 12 -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <div class="section-num purple">12</div>
+    <h2 class="section-title">Scale & Upgrade Guide</h2>
+  </div>
+
+  <p>You don't need to touch anything until you hit specific traffic thresholds. Here's exactly when and what to upgrade:</p>
+
+  <table class="stack-table">
+    <tr><th>When</th><th>What to do</th><th>Cost</th></tr>
+    <tr>
+      <td>500 users/month</td>
+      <td>Upgrade Resend to Starter plan (50k emails/month)</td>
+      <td class="paid">$20/month</td>
+    </tr>
+    <tr>
+      <td>8,000 MAU</td>
+      <td>Upgrade Supabase to Pro (8GB storage, daily backups, no pausing)</td>
+      <td class="paid">$25/month</td>
+    </tr>
+    <tr>
+      <td>Heavy traffic</td>
+      <td>Upgrade Vercel to Pro (more bandwidth, better analytics)</td>
+      <td class="paid">$20/month</td>
+    </tr>
+    <tr>
+      <td>14,400+ assessments/day</td>
+      <td>Upgrade Groq to paid or switch to Anthropic Claude API</td>
+      <td class="paid">~$5-20/month</td>
+    </tr>
+    <tr>
+      <td>Never</td>
+      <td>Supabase Auth — unlimited users forever</td>
+      <td class="free">Free</td>
+    </tr>
+    <tr>
+      <td>Never</td>
+      <td>Cal.com (if used) — unlimited bookings forever</td>
+      <td class="free">Free</td>
+    </tr>
+  </table>
+
+  <div class="card">
+    <div class="card-title">Total Monthly Cost at Scale</div>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:16px;">
+      <div><div style="color:#10B981;font-weight:900;font-size:24px;">₹0</div><div style="color:#9ca3af;font-size:12px;">0-500 users</div></div>
+      <div><div style="color:#10B981;font-weight:900;font-size:24px;">₹1,600</div><div style="color:#9ca3af;font-size:12px;">500-8,000 users</div></div>
+      <div><div style="color:#f97316;font-weight:900;font-size:24px;">₹5,400</div><div style="color:#9ca3af;font-size:12px;">8,000-100,000 users</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- NEXT STEPS -->
+<div class="next-steps">
+  <h3>🚀 How to Start Building the Booking System Right Now</h3>
+  <ol>
+    <li><strong>Set up Google OAuth in Supabase</strong> — Supabase → Auth → Providers → Google. You need a Google Cloud project with OAuth credentials. Takes 20 minutes.</li>
+    <li><strong>Run the new SQL tables</strong> — users, availability, slots, sessions tables in Supabase SQL Editor (schema in Section 8).</li>
+    <li><strong>Install Supabase SSR</strong> — <code>npm install @supabase/ssr</code> in your project terminal.</li>
+    <li><strong>Tell me the names and emails of your 3 nutritionists</strong> — I'll include their profiles in the first database setup prompt.</li>
+    <li><strong>Paste the Cursor prompt I give you</strong> — it builds auth, dashboard, availability system, and booking calendar in one shot.</li>
+  </ol>
+</div>
+
+<p style="color:#4b5563;font-size:13px;text-align:center;margin-top:40px;">TheBeetamin Project Documentation · Generated April 2026 · thebeetamin.com</p>
+
+</div>
+</body>
+</html>
